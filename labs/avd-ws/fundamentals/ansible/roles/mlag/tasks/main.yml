@@ -1,0 +1,24 @@
+---
+- name: Create the local output directory
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/../configs/mlag"
+    state: directory
+    mode: "0775"
+  delegate_to: localhost
+  run_once: true
+  tags: [always]
+
+- name: Render the MLAG configuration
+  ansible.builtin.template:
+    src: mlag.j2
+    dest: "{{ playbook_dir }}/../configs/mlag/{{ inventory_hostname }}_mlag.cfg"
+    mode: "0644"
+  delegate_to: localhost
+  tags: [always]
+
+- name: Deploy the rendered MLAG configuration
+  arista.eos.eos_config:
+    src: "{{ playbook_dir }}/../configs/mlag/{{ inventory_hostname }}_mlag.cfg"
+    replace: line
+    save_when: changed
+  tags: [never, deploy]

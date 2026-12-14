@@ -1,0 +1,6 @@
+---
+- name: Render or deploy the fundamentals MLAG configuration
+  hosts: s1-leaf1:s1-leaf2
+  gather_facts: false
+  roles:
+    - mlag

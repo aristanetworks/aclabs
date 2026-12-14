@@ -1,0 +1,46 @@
+---
+# Completed tagging exercise for the dual-DC Day 0 topology.
+# Add spine, leaf, or border tags to each ANTA inventory host before running.
+anta.tests.routing:
+  generic:
+    - VerifyRoutingProtocolModel:
+        model: multi-agent
+  bgp:
+    - VerifyBGPPeerCount:
+        address_families:
+          - afi: evpn
+            num_peers: 2
+          - afi: ipv4
+            safi: unicast
+            vrf: OVERLAY
+            num_peers: 1
+          - afi: ipv4
+            safi: unicast
+            vrf: default
+            num_peers: 3
+        filters:
+          tags: [leaf]
+    - VerifyBGPPeerCount:
+        address_families:
+          - afi: evpn
+            num_peers: 6
+          - afi: ipv4
+            safi: unicast
+            vrf: default
+            num_peers: 6
+        filters:
+          tags: [spine]
+    - VerifyBGPPeerCount:
+        address_families:
+          - afi: evpn
+            num_peers: 3
+          - afi: ipv4
+            safi: unicast
+            vrf: OVERLAY
+            num_peers: 1
+          - afi: ipv4
+            safi: unicast
+            vrf: default
+            num_peers: 4
+        filters:
+          tags: [border]

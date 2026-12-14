@@ -1,0 +1,10 @@
+{
+    "containerlab.node.sshUserMapping": {"arista_ceos": "arista"},
+    "containerlab.showWelcomePage": false,
+    "containerlab.skipUpdateCheck": true,
+    "chat.agent.enabled": false,
+    "chat.disableAIFeatures": true,
+    "markdown.preview.doubleClickToSwitchToEditor": false,
+    "terminal.integrated.suggest.enabled": true,
+    "workbench.colorTheme": "Tomorrow Night Blue"
+}

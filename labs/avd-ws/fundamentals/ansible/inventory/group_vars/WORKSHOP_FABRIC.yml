@@ -1,0 +1,20 @@
+# eAPI connectivity via HTTPS (as opposed to CLI via SSH)
+ansible_connection: ansible.netcommon.httpapi
+
+# Specifies that we are using Arista EOS
+ansible_network_os: arista.eos.eos
+
+# Use SSL (HTTPS)
+ansible_httpapi_use_ssl: true
+
+# Disable SSL certificate validation
+ansible_httpapi_validate_certs: false
+
+# Credentials
+ansible_user: "{{ lookup('ansible.builtin.env', 'LABUSERNAME') | default('arista', true) }}"
+ansible_password: "{{ lookup('ansible.builtin.env', 'LABPASSPHRASE') | default('arista', true) }}"
+ansible_become: true
+ansible_become_method: enable
+
+# Global login banner for all switches in topology
+banner_text: "This banner came from group_vars/WORKSHOP_FABRIC.yml"
