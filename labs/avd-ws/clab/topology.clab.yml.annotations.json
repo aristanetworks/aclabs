@@ -2,6 +2,7 @@
   "freeTextAnnotations": [],
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
   "groupStyleAnnotations": [],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
@@ -171,14 +172,6 @@
       "position": {
         "x": -80,
         "y": 320
-      }
-    },
-    {
-      "id": "ext-srl1",
-      "interfacePattern": "e1-{n}",
-      "position": {
-        "x": -380,
-        "y": 20
       }
     }
   ],
