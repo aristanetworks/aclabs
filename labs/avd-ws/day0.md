@@ -1066,6 +1066,6 @@ ping 10.20.20.100
 
 ## Next workshop
 
-Your fabric is now ready for the [ANTA validation workshop](validation/README.md#continue-from-avd-day-0). Keep your current inputs and continue there to explore standalone tests and AVD-generated validation.
+Continue to the [Day 2 Operations Guide](day2.md) to practice ongoing changes to the fabric. After Day 2, you will restore the completed Day 0 state and start the ANTA validation workshop.
 
-You can also continue directly to the [Day 2 Operations Guide](day2.md) or return to the [workshop menu](README.md).
+[Return to the workshop menu](README.md).

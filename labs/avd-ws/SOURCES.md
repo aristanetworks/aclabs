@@ -13,7 +13,7 @@ This workshop combines the existing acLabs `atd-automation-l3ls-dual-dc` lab wit
 
 The local guides use plain Markdown, local exercise files, the `/avd-ws` workspace, and the existing AVD 6.4.0 environment. ATD-specific password extraction, package reinstalls, remote sample downloads, and separate NET_TESTING lab preparation are replaced by the acLabs environment and the local checkpoint.
 
-The original AVD overview is retained as `avd.md`; `README.md` is the workshop entry point. The Day 0 checkpoint completes the existing lab's data models without including its Day 2 exercises. The beginner Jinja data model remains separate from the AVD inputs.
+The original AVD overview is retained as `avd.md`; `README.md` is the workshop entry point. The full sequence is Fundamentals, AVD Day 0, AVD Day 2, then Validation. Before validation, the Day 0 checkpoint replaces the working inputs and inventories and is redeployed to both sites. This resets the Day 2 changes without creating backups in the temporary lab. The beginner Jinja data model remains separate from the AVD inputs.
 
 Fundamentals Ansible configuration uses the standard callback and lab environment credentials. The MLAG role renders locally by default and deploys only with an explicit tag. Local template paths are based on the playbook location. The devcontainer installs the ANTA 1.10.0 CLI extra for the standalone exercises; this release was validated with AVD 6.4.0.
 

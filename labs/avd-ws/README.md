@@ -6,9 +6,9 @@ Learn network automation on a dual data center EVPN/VXLAN fabric. Choose your st
 | --- | --- | --- |
 | [Automation fundamentals](fundamentals/README.md) | Practice Git, VS Code, YAML, Jinja, and Ansible with the included exercises. | No automation experience required. |
 | [AVD workshops](avd.md) | Explore the AVD data models, [deploy the dual-DC fabric](day0.md), then practice [Day 2 operations](day2.md). | Familiarity with YAML and Ansible, or the fundamentals workshop. |
-| [ANTA validation workshop](validation/README.md) | Build inventories and catalogs, run ANTA, and generate tests with AVD. | A completed Day 0 fabric; use the shortcut below if you are starting here. |
+| [ANTA validation workshop](validation/README.md) | Build inventories and catalogs, run ANTA, and generate tests with AVD. | Restore the Day 0 starting point with the command below after Day 2, or use it to start here directly. |
 
-The full learning path is **Fundamentals → AVD Day 0 → Validation → AVD Day 2**. Each workshop also works as a separate starting point. Complete Validation before Day 2 if you want your fabric to match its examples exactly.
+The full learning path is **Fundamentals → AVD Day 0 → AVD Day 2 → Validation**. After completing Day 2, reset the fabric to the completed Day 0 state so everyone begins validation from the same known starting point. Each workshop also works as a separate starting point.
 
 ## Open the lab
 
@@ -26,15 +26,15 @@ Wait for the lab startup to finish. If you are running in an existing compatible
 
 Device credentials are **arista / arista**. Connect with `ssh arista@s1-leaf1` or the supplied `s1-leaf1` alias. See the [device inventory and topology](avd.md#lab-inventory) for addresses.
 
-## Skip directly to validation
+## Prepare for validation
 
-To skip the AVD deployment exercises and install the **completed Day 0 state, before Day 2 operations**, run:
+After completing [AVD Day 2](day2.md), run the following command to restore the **completed Day 0 state** for validation. Use the same command if you want to skip the AVD workshops and start directly with validation:
 
 ```bash
 make validation-ready
 ```
 
-This command backs up the current workshop inputs under `.workshop-backups/`, installs the [Day 0 checkpoint](checkpoints/dual-dc-day0/README.md), builds both sites, deploys both sites over eAPI, and creates both ANTA inventories. It requires the running lab. It enables VLANs 10 and 20, the `OVERLAY` VRF, host attachments, DCI links, and EVPN gateways. Day 2 VLANs and additional leaf switches are excluded.
+This command replaces the current workshop inputs and inventories with the [Day 0 checkpoint](checkpoints/dual-dc-day0/README.md), builds both sites, deploys both sites over eAPI, and creates both ANTA inventories. It requires the running lab. It restores VLANs 10 and 20, the `OVERLAY` VRF, host attachments, DCI links, and EVPN gateways, replacing the Day 2 changes. This temporary lab does not create file backups.
 
 Then open the [ANTA guide at Run your first tests](validation/anta.md#run-your-first-tests). Allow the routing protocols to converge before testing. Finish with the [cross-site host connectivity checks](day0.md#final-fabric-test).
 
@@ -48,7 +48,7 @@ make deploy-site-1 deploy-site-2
 make anta-inv-site-1 anta-inv-site-2
 ```
 
-If you completed [AVD Day 0](day0.md), keep your work and go straight to the [validation workshop](validation/README.md#continue-from-avd-day-0). Rerunning the shortcut restores the checkpoint inputs and replaces generated ANTA inventories, including tags you added.
+After the reset, continue to the [validation workshop](validation/README.md). Rerunning the command restores the checkpoint inputs and replaces generated ANTA inventories, including tags you added.
 
 ## Workshop files
 

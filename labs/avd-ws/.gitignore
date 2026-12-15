@@ -123,8 +123,7 @@ cEOS-lab-*
 # do NOT ignore public lab env variables
 !.vscode/*.public.env
 
-# Student input backups and generated validation artifacts
-.workshop-backups/
+# Generated validation artifacts
 sites/*/anta_inventory.yml
 sites/*/anta/avd_catalogs/
 sites/*/anta/reports/

@@ -1,0 +1,33 @@
+---
+SITE2:
+  children:
+    SITE2_FABRIC:
+      children:
+        SITE2_SPINES:
+          hosts:
+            s2-spine1:
+              ansible_host: 192.168.0.20
+            s2-spine2:
+              ansible_host: 192.168.0.21
+        SITE2_LEAFS:
+          hosts:
+            s2-leaf1:
+              ansible_host: 192.168.0.22
+            s2-leaf2:
+              ansible_host: 192.168.0.23
+            s2-leaf3:
+              ansible_host: 192.168.0.24
+            s2-leaf4:
+              ansible_host: 192.168.0.25
+            s2-brdr1:
+              ansible_host: 192.168.0.200
+            s2-brdr2:
+              ansible_host: 192.168.0.201
+    SITE2_NETWORK_SERVICES:
+      children:
+        SITE2_SPINES:
+        SITE2_LEAFS:
+    SITE2_CONNECTED_ENDPOINTS:
+      children:
+        SITE2_SPINES:
+        SITE2_LEAFS:

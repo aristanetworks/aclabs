@@ -817,4 +817,12 @@ git branch -D add-leafs
 
 Congratulations. You have now successfully completed initial fabric builds and day 2 operational changes with AVD.
 
-Return to the [workshop menu](README.md) or explore the [ANTA validation workshop](validation/README.md). Its fixed peer counts assume the completed Day 0 topology; use the documented checkpoint if you want to restore that baseline first.
+Continue to the [ANTA validation workshop](validation/README.md). First, restore the completed Day 0 state so the validation exercises start from a known baseline:
+
+```bash
+make validation-ready
+```
+
+This replaces the Day 2 inputs and deploys the Day 0 configuration to both sites. Once it completes, open [Run your first tests](validation/anta.md#run-your-first-tests).
+
+[Return to the workshop menu](README.md).

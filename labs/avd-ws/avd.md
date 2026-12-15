@@ -803,4 +803,4 @@ checks.
 
 [Continue to Lab Guide](day0.md)
 
-After Day 0, continue to [ANTA validation](validation/README.md) or [Day 2 operations](day2.md). [Return to the workshop menu](README.md).
+After Day 0, continue to [Day 2 operations](day2.md), then restore the Day 0 starting point for the [ANTA validation workshop](validation/README.md). [Return to the workshop menu](README.md).

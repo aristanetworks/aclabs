@@ -16,4 +16,4 @@ The Jinja exercises use the upstream sample names `spine1`, `leaf1`, and so on. 
 
 The Ansible MLAG exercise changes `s1-leaf1` and `s1-leaf2` if you choose its deployment step. Complete it before AVD Day 0. If you return to it later, rebuild and redeploy your AVD configurations afterward to restore the intended fabric.
 
-When you finish, continue to the [AVD workshops](../avd.md), or use the [validation shortcut](../README.md#skip-directly-to-validation) and start [ANTA validation](../validation/README.md).
+When you finish, continue to the [AVD workshops](../avd.md), or use the [validation shortcut](../README.md#prepare-for-validation) and start [ANTA validation](../validation/README.md).

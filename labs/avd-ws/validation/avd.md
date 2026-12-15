@@ -151,17 +151,6 @@ To omit successful and skipped rows from the report with AVD 6.4, use:
 
 This changes report visibility, not which tests execute. Restore full reporting after troubleshooting. Older workshop examples use a different report-filter variable; use the one above for this lab.
 
-## Restore the Day 0 baseline
+## Workshop complete
 
-Before continuing to [AVD Day 2 operations](../day2.md), remove the VLAN 30 SVI you added, remove the `logging_settings` block, and remove only the exercise logging and spine-health entries from your user catalogs. Keep the original reachability tests. Restore any validation filters you changed.
-
-```bash
-make build-site-1 build-site-2
-make deploy-site-1 deploy-site-2
-make validate-site-1
-make validate-site-2
-```
-
-Alternatively, `make validation-ready` reinstalls the checkpoint inputs and deploys them again. It preserves additional custom catalog files, so remove the exercise tests from those files before using that shortcut to return to the baseline.
-
-You have now practiced standalone ANTA tests, role-based targeting, generated tests, custom catalogs, and validation before and after a change. Continue to [AVD Day 2 operations](../day2.md) or return to the [workshop menu](../README.md).
+You have now practiced standalone ANTA tests, role-based targeting, generated tests, custom catalogs, and validation before and after a change. This completes the full workshop. Return to the [workshop menu](../README.md) to revisit a topic.

@@ -70,7 +70,7 @@ all: ## Build both sites, then deploy both sites
 ########################################################
 
 .PHONY: prepare-validation
-prepare-validation: ## Back up current inputs and install the completed Day 0 checkpoint
+prepare-validation: ## Reset workshop inputs and inventories to the completed Day 0 checkpoint
 	$(PYTHON) scripts/prepare_validation.py
 
 .PHONY: validation-ready

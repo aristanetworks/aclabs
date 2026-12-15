@@ -74,4 +74,4 @@ Return to the workshop root:
 cd ../..
 ```
 
-Continue to the [AVD workshops](../avd.md) or the [validation shortcut](../README.md#skip-directly-to-validation). See the [upstream Ansible guide](https://github.com/aristanetworks/atd-docs/blob/main/2026.3.0/docs/automation/fundamentals/ansible.md) for more on inventory precedence, collections, and roles.
+Continue to the [AVD workshops](../avd.md) or the [validation shortcut](../README.md#prepare-for-validation). See the [upstream Ansible guide](https://github.com/aristanetworks/atd-docs/blob/main/2026.3.0/docs/automation/fundamentals/ansible.md) for more on inventory precedence, collections, and roles.
