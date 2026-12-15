@@ -44,29 +44,11 @@ ansible-playbook playbooks/deploy_banner.yml
 
 This playbook gathers EOS facts, prints them, and sets the message-of-the-day banner. Inspect the task output and connect to `s1-leaf1`, `s1-leaf3`, and `s2-spine1` to compare the banners. Run the playbook a second time and examine which tasks report a change.
 
-## Render a reusable MLAG role
+## Connect this workflow to AVD
 
-```bash
-ansible-playbook playbooks/deploy_mlag.yml
-```
+The next workshop uses the same inventory and playbook concepts to run reusable AVD roles. Open [the AVD build playbook](../playbooks/build.yml) and identify the two `ansible.builtin.import_role` tasks. They generate structured data, EOS configurations, and documentation from the YAML inputs you just practiced.
 
-The default run renders local files for `s1-leaf1` and `s1-leaf2` under `configs/mlag/`. Open `roles/mlag/tasks/main.yml` and `roles/mlag/templates/mlag.j2`. Compare the peer addresses produced from the two host variable files.
-
-If you are taking Fundamentals **before** AVD Day 0, preview and deploy the exercise MLAG configuration:
-
-```bash
-ansible-playbook playbooks/deploy_mlag.yml --tags deploy --check --diff
-ansible-playbook playbooks/deploy_mlag.yml --tags deploy
-```
-
-The explicit `deploy` tag includes the device configuration task. Check MLAG on `s1-leaf1`:
-
-```text
-show mlag
-show port-channel summary
-```
-
-This is a separate introductory MLAG design. If you already deployed the AVD fabric, use the rendering step only. The AVD deployment or the validation shortcut installs the intended dual-DC configuration afterward.
+You will run this playbook against each site's fabric inventory during AVD Day 0. Custom Jinja rendering is covered in the optional [AVD and third-party integrations](../integrations/README.md) module.
 
 Return to the workshop root:
 

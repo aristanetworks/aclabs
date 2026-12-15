@@ -14,10 +14,6 @@ WORKSHOP_FABRIC:
             s1-leaf4:
             s1-brdr1:
             s1-brdr2:
-        S1_CORES:
-          hosts:
-            s1-core1:
-            s1-core2:
     S2:
       children:
         S2_SPINES:
@@ -32,8 +28,4 @@ WORKSHOP_FABRIC:
             s2-leaf4:
             s2-brdr1:
             s2-brdr2:
-        S2_CORES:
-          hosts:
-            s2-core1:
-            s2-core2:
 

@@ -50,7 +50,7 @@ This section will cover the following:
 
 Throughout this section, we will use the following dual data center topology.
 
-<img src="images/l3ls_topo_overview.png" alt="L3LS Dual DC Topology" width="70%">
+<img src="images/dual_dc_workshop.svg" alt="L3LS Dual DC Topology" width="70%">
 
 ## Ansible Inventory
 
@@ -389,28 +389,6 @@ bgp_peer_groups:
   mlag_ipv4_underlay_peer:
     password: 4b21pAdCvWeAqpcKDFMdWw==
 
-# L3 Edge port definitions. This can be any port in the entire Fabric, where IP interfaces are defined.
-l3_edge:
-  # Define a new IP pool that will be used to assign IP addresses to L3 Edge interfaces.
-  p2p_links_ip_pools:
-    - name: S1_to_S2_IP_pool
-      ipv4_pool: 172.16.255.0/24
-  # Define a new link profile which will match the IP pool, the used ASNs and include the defined interface into underlay routing
-  p2p_links_profiles:
-    - name: S1_to_S2_profile
-      ip_pool: S1_to_S2_IP_pool
-      as: [ 65103, 65203 ]
-      include_in_underlay_protocol: true
-  # Define each P2P L3 link and link the nodes, the interfaces and the profile used.
-  p2p_links:
-    - id: 1
-      nodes: [ s1-brdr1, s2-brdr1 ]
-      interfaces: [ Ethernet4, Ethernet4 ]
-      profile: S1_to_S2_profile
-    - id: 2
-      nodes: [ s1-brdr2, s2-brdr2 ]
-      interfaces: [ Ethernet5, Ethernet5 ]
-      profile: S1_to_S2_profile
 ```
 
 ## Data Models
@@ -513,38 +491,9 @@ l3leaf:
                 ip_address: 10.250.2.8
 ```
 
-#### L3 Edge Interfaces
+#### DCI handoffs
 
-Inside the same global_dc_vars file, we define how the sites are linked to each other through their respective border leafs. In our example, the `core` switches are simply configured with layer 2 interfaces so each border leaf connects to its peer in a point-to-point manner. The `l3_edge` data model for both sites follows.
-
-``` yaml
-# L3 Edge port definitions. This can be any port in the entire Fabric, where IP interfaces are defined.
-l3_edge:
-  # Define a new IP pool that will be used to assign IP addresses to L3 Edge interfaces.
-  p2p_links_ip_pools:
-    - name: S1_to_S2_IP_pool
-      ipv4_pool: 172.16.255.0/24
-  # Define a new link profile which will match the IP pool, the used ASNs and include the defined interface into underlay routing
-  p2p_links_profiles:
-    - name: S1_to_S2_profile
-      ip_pool: S1_to_S2_IP_pool
-      as: [ 65103, 65203 ]
-      include_in_underlay_protocol: true
-  # Define each P2P L3 link and link the nodes, the interfaces and the profile used.
-  p2p_links:
-    - id: 1
-      nodes: [ s1-brdr1, s2-brdr1 ]
-      interfaces: [ Ethernet4, Ethernet4 ]
-      profile: S1_to_S2_profile
-    - id: 2
-      nodes: [ s1-brdr2, s2-brdr2 ]
-      interfaces: [ Ethernet5, Ethernet5 ]
-      profile: S1_to_S2_profile
-```
-
-The following diagram shows the P2P links between the four border leafs. The DCI Network is pre-configured in our lab with the interfaces facing the border leafs as access ports in VLAN 1000. The l3_edge interfaces for the border leafs in `Site 1` and `Site 2` are configured and deployed with AVD.
-
-<img src="images/l3ls_dci.png" alt="Core Interfaces" width="70%">
+Each border connects to the supplied DCI transport through Ethernet4. The transport is ready at lab startup, and the shared inputs include the routed handoffs automatically. Build and deploy the two fabrics, then verify the EOS handoffs in [Day 0, Step 5](day0.md#step-5---verify-the-dci-handoffs).
 
 ### Network Services
 

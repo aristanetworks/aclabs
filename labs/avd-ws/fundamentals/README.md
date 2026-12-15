@@ -1,19 +1,16 @@
 # Automation fundamentals
 
-Start here to learn the tools used throughout the AVD and validation workshops. The exercise files are included locally from [ci-workshops-fundamentals](https://github.com/aristanetworks/ci-workshops-fundamentals), with guides adapted from the [ATD 2026.3.0 fundamentals workshop](https://github.com/aristanetworks/atd-docs/tree/main/2026.3.0/docs/automation/fundamentals).
+Learn the tools used in the AVD workshops, using the same device names and data models you will work with during deployment.
 
 | Order | Guide | Exercise files |
 | --- | --- | --- |
-| 1 | [Git](git.md) | `samplefiles/`, `avd/vlans.yml` |
-| 2 | [VS Code](vscode.md) | Open and compare the Git exercise files. |
-| 3 | [YAML](yaml.md) | `jinjayaml/group_vars/`, `jinjayaml/host_vars/` |
-| 4 | [Jinja](jinja.md) | `jinjayaml/templates/`, `jinjayaml/playbooks/` |
-| 5 | [Ansible](ansible.md) | `ansible/inventory/`, `ansible/playbooks/`, `ansible/roles/` |
+| 1 | [Git](git.md) | Switch configuration samples in `samplefiles/`. |
+| 2 | [VS Code](vscode.md) | Review files and changes in the editor. |
+| 3 | [YAML for AVD](yaml.md) | The Site 1 inventory and AVD inputs in `yaml/`. |
+| 4 | [Ansible](ansible.md) | Inventory, variable precedence, a local playbook, and a banner deployment. |
 
-Begin from the [workshop workspace](../README.md#open-the-lab). Git, VS Code, YAML, and Jinja exercises run locally. The banner and optional MLAG deployment exercises use the running Containerlab devices.
+Begin from the [workshop workspace](../README.md#open-the-lab). The YAML workshop teaches mappings, lists, strings, integers, booleans, and indentation through spine definitions, VLANs, SVIs, and connected endpoints. Its local build prepares you to read the data models used in AVD Day 0.
 
-The Jinja exercises use the upstream sample names `spine1`, `leaf1`, and so on. They render example configuration files locally; the AVD fabric uses `s1-*` and `s2-*` device names. Keep the sample configurations in the fundamentals output directories.
+The banner deployment in the Ansible guide uses the running lab. The Git, editor, and YAML exercises run locally.
 
-The Ansible MLAG exercise changes `s1-leaf1` and `s1-leaf2` if you choose its deployment step. Complete it before AVD Day 0. If you return to it later, rebuild and redeploy your AVD configurations afterward to restore the intended fabric.
-
-When you finish, continue to the [AVD workshops](../avd.md), or use the [validation shortcut](../README.md#prepare-for-validation) and start [ANTA validation](../validation/README.md).
+Continue to [AVD Day 0](../avd.md), then [AVD Day 2](../day2.md), and finally [validation](../validation/README.md). The optional [AVD and third-party integrations](../integrations/README.md) module introduces Jinja and the DCI implementation after you understand the fabric workflow.

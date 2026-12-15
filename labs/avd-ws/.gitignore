@@ -130,4 +130,7 @@ sites/*/anta/reports/
 sites/*/anta/user_catalogs/host_catalogs/
 validation/reports/
 fundamentals/ansible/configs/
-fundamentals/jinjayaml/configs/
+fundamentals/yaml/intended/
+fundamentals/yaml/documentation/
+sites/core/intended/
+sites/core/documentation/

@@ -5,7 +5,7 @@ VS Code provides a file explorer, integrated terminal, editor, and Git tools in 
 1. Open **Explorer** and locate `fundamentals/samplefiles/leaf1.cfg`.
 2. Open a second configuration beside it with **Split Editor**. Compare the device names and interface descriptions.
 3. Open a terminal with **Terminal → New Terminal**. Check your location with `pwd`; the devcontainer workspace is `/avd-ws`.
-4. Open `fundamentals/jinjayaml/group_vars/all.yml`. Observe indentation, syntax highlighting, and the nested mappings.
+4. Open `fundamentals/yaml/group_vars/SITE1_FABRIC.yml`. Observe indentation, syntax highlighting, and the nested mappings.
 5. Open the Command Palette with **Ctrl+Shift+P** on Linux/Windows or **Cmd+Shift+P** on macOS. Search for **Markdown: Open Preview to the Side** while viewing this guide.
 
 ## Review changes with Source Control

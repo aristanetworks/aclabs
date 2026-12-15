@@ -9,8 +9,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     checkpoint = root / "checkpoints" / "dual-dc-day0"
     sources = sorted(checkpoint.rglob("*.yml"))
-    if len(sources) != 11:
-        raise SystemExit("Incomplete Day 0 checkpoint: expected eleven YAML input files.")
+    if len(sources) != 12:
+        raise SystemExit("Incomplete Day 0 checkpoint: expected twelve YAML input files.")
 
     for source in sources:
         destination = root / source.relative_to(checkpoint)

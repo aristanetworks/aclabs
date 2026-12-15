@@ -95,3 +95,23 @@ anta-site-1: ## Run the workshop ANTA catalog against Site 1
 .PHONY: anta-site-2
 anta-site-2: ## Run the workshop ANTA catalog against Site 2
 	ANTA_USERNAME="$${ANTA_USERNAME:-$${LABUSERNAME:-arista}}" ANTA_PASSWORD="$${ANTA_PASSWORD:-$${LABPASSPHRASE:-arista}}" anta nrfu -i sites/site_2/anta_inventory.yml -c $(ANTA_CATALOG) table
+
+########################################################
+# YAML fundamentals
+########################################################
+
+.PHONY: build-yaml
+build-yaml: ## Build the YAML workshop's Site 1 data locally
+	ansible-playbook playbooks/build.yml -i fundamentals/yaml/inventory.yml -e "target_hosts=SITE1_FABRIC"
+
+########################################################
+# Optional AVD and third-party integrations module
+########################################################
+
+.PHONY: build-integrations
+build-integrations: ## Render the third-party transit configuration from AVD data
+	ansible-playbook integrations/playbooks/build.yml -i sites/core/inventory.yml -e "target_hosts=CORE"
+
+.PHONY: deploy-integrations
+deploy-integrations: ## Apply the reviewed third-party configuration to the lab container
+	ansible-playbook integrations/playbooks/deploy.yml -i sites/core/inventory.yml -e "target_hosts=CORE"

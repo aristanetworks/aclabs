@@ -2,13 +2,13 @@
 
 ## AVD Lab Guide Overview
 
-The AVD Lab Guide is a follow-along set of instructions to deploy a dual data center L3LS EVPN VXLAN fabric design. The data model overview and details can be found in the [AVD overview](avd.md). In the following steps, we will explore updating the data models to add services, ports, and DCI links to our fabrics and test traffic between sites.
+The AVD Lab Guide is a follow-along set of instructions to deploy a dual data center L3LS EVPN VXLAN fabric design. The data model overview and details can be found in the [AVD overview](avd.md). In the following steps, we will update the data models to add services and host-facing ports, verify the supplied DCI handoffs, and test traffic between sites.
 
 To start with a different topic, return to the [workshop menu](README.md).
 
-In this example, the lab is used to create the L3LS Dual Data Center topology below. The DCI Network cloud (orange area) is pre-provisioned and is comprised of the core nodes in the ATD topology. Our focus will be creating the L3LS AVD data models to build and deploy configurations for Site 1 and Site 2 (blue areas) and connect them to the DCI Network.
+In this example, the lab is used to create the L3LS Dual Data Center topology below. The DCI transport cloud is preconfigured at lab startup. The supplied handoff data connects the borders to that transport. Our focus will be creating the L3LS AVD data models to build and deploy configurations for Site 1 and Site 2 (blue areas) and connect them to the DCI Network.
 
-<img src="images/l3ls_dualdc_topo.png" alt="Dual DC Topology" width="70%">
+<img src="images/dual_dc_workshop.svg" alt="Dual DC Topology" width="70%">
 
 ### Host Addresses
 
@@ -44,9 +44,9 @@ git config --global user.email "name@example.com"
 
 ### Validate Pre-configured Hosts
 
-The Core and Host nodes are preconfigured on lab startup. You can verify this by connecting to host1 and viewing the baseline configuration.
+The DCI transport and host nodes are preconfigured on lab startup. You can verify this by connecting to host1 and viewing the baseline configuration.
 
-The border leafs from each site will connect to their specified peer with P2P links. The hosts (two per site) have port-channels to the leaf pairs and are pre-configured with an IP address and route to reach the other hosts.
+Each border leaf has a routed handoff to the supplied DCI transport. The hosts (two per site) have port-channels to the leaf pairs and are pre-configured with an IP address and route to reach the other hosts.
 
 The preconfigured hosts are outside the Ansible inventories. Build, deployment,
 and validation commands target each site's fabric group. User-defined ANTA
@@ -67,13 +67,13 @@ s1-host1#
 
 ## Step 2 - Deployment Overview
 
-This section will review and update the existing L3LS data model. We will add features to enable VLANs, SVIs, connected endpoints, and P2P links to the DCI Network. After the lab, you will have enabled an L3LS EVPN VXLAN dual data center network through automation with AVD. YAML data models and Ansible playbooks will be used to generate EOS CLI configurations and deploy them to each site. We will start by focusing on building out Site 1 and then repeat similar steps for Site 2. Then, we will enable connectivity to the DCI Network to allow traffic to pass between sites. Finally, we will enable EVPN gateway functionality on the border leafs.
+This section will review and update the existing L3LS data model. We will enable VLANs, SVIs, connected endpoints, and EVPN gateways. YAML data models and Ansible playbooks generate EOS CLI configurations and deploy them to each site. We will build Site 1, repeat the process for Site 2, verify the supplied DCI handoffs, and enable the inter-site overlay.
 
 ### Summary of Steps
 
 - Build and Deploy `Site 1`
 - Build and Deploy `Site 2`
-- Connect sites to DCI Network
+- Verify the supplied DCI handoffs
 - Verify routing
 - Enable EVPN gateway functionality
 - Test traffic
@@ -548,207 +548,44 @@ make validate-site-2
 Review `sites/site_2/anta/reports/anta_report.md` for the expanded results.
 Site 2 has no user-defined catalog until you add it; the generated tests still run.
 
-At this point, you should be able to ping between hosts within a site but not between sites. For this, we need to build connectivity to the `DCI Network`. This is covered in the next section.
+At this point, hosts within each site should communicate. Next, verify the DCI underlay before enabling the EVPN gateways that provide inter-site services.
 
-## Step 5 - Connect Sites to DCI Network
+## Step 5 - Verify the DCI handoffs
 
-The DCI Network is defined by the `l3_edge` data model. Full data model documentation is located **[here](https://avd.arista.com/6.4/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#l3-edge-and-dci-settings)**.
+The lab supplies a preconfigured DCI transport and the border handoff inputs. AVD includes these handoffs whenever you build either site. This workshop focuses on the two EOS fabrics; the transport needs no student configuration.
 
-The data model defines P2P links (`/31s`) on the border leafs by using a combination of the ipv4_pool and the node id in the p2p_links section. See details in the graphic below. Each border leaf has a single link to its peer on interface `Ethernet4`.  In the data model, you will notice the parameter for **include_in_underlay_protocol**, which is set to ***true***.  This tells AVD to render the appropriate BGP configurations for route peering.
+Rebuild and deploy both sites so the following checks use your latest fabric inputs:
 
-<img src="images/l3ls_dci.png" alt="Core Interfaces" width="70%">
-
-### Add P2P Links for DCI connectivity for Sites 1 and 2
-
-Enable the `l3_edge` dictionary (shown below) by uncommenting it from the [global_vars/global_dc_vars.yml](global_vars/global_dc_vars.yml):
-
-``` yaml
-# L3 Edge port definitions. This can be any port in the entire Fabric, where IP interfaces are defined.
-l3_edge:
-  # Define a new IP pool that will be used to assign IP addresses to L3 Edge interfaces.
-  p2p_links_ip_pools:
-    - name: S1_to_S2_IP_pool
-      ipv4_pool: 172.16.255.0/24
-  # Define a new link profile which will match the IP pool, the used ASNs and include the defined interface into underlay routing
-  p2p_links_profiles:
-    - name: S1_to_S2_profile
-      ip_pool: S1_to_S2_IP_pool
-      as: [ 65103, 65203 ]
-      include_in_underlay_protocol: true
-  # Define each P2P L3 link and link the nodes, the interfaces and the profile used.
-  p2p_links:
-    - id: 1
-      nodes: [ s1-brdr1, s2-brdr1 ]
-      interfaces: [ Ethernet4, Ethernet4 ]
-      profile: S1_to_S2_profile
-    - id: 2
-      nodes: [ s1-brdr2, s2-brdr2 ]
-      interfaces: [ Ethernet5, Ethernet5 ]
-      profile: S1_to_S2_profile
-```
-
-### Build and Deploy DCI Network Connectivity
-
-``` bash
+```bash
 make all
 ```
 
-> The `make all` command will run the build and deploy steps in one command.
+Each border uses `Ethernet4` and a /31 subnet from `172.16.255.0/24`:
 
-### Verification
+| Border | Interface | Local address | DCI neighbor | Neighbor AS |
+| --- | --- | --- | --- | --- |
+| s1-brdr1 | Ethernet4 | 172.16.255.0/31 | 172.16.255.1 | 65000 |
+| s1-brdr2 | Ethernet4 | 172.16.255.2/31 | 172.16.255.3 | 65000 |
+| s2-brdr1 | Ethernet4 | 172.16.255.4/31 | 172.16.255.5 | 65000 |
+| s2-brdr2 | Ethernet4 | 172.16.255.6/31 | 172.16.255.7 | 65000 |
 
-Now that we have built and deployed our configurations for our DCI IPv4 underlay connectivity, lets see what was done. Looking at the data model above, we see we only defined a pool of IP addresses with a **/24** mask which AVD will use to automatically alllocate a subnet per connection.  Additionally, we can see that `s1-brdr1` connects to its peer `s2-brdr1` via interface `Ethernet4`, and `s1-brdr2` connects to its peer `s2-brdr2` via interface `Ethernet5`.  Using that data model, here is what we expect to see configured.  You can verify this by logging into each border leaf and checking with **show ip interface brief**.
+On each border, inspect its routed handoff and IPv4 BGP sessions:
 
-| Host     |  Interface   |   IP Address      |
-|:--------:|:------------:|:-----------------:|
-| s1-brdr1 |   Ethernet4  |  172.16.255.0/31  |
-| s2-brdr1 |   Ethernet4  |  172.16.255.1/31  |
-| s1-brdr2 |   Ethernet5  |  172.16.255.2/31  |
-| s2-brdr2 |   Ethernet5  |  172.16.255.3/31  |
+```text
+show ip interface brief
+show ip bgp summary
+```
 
-Now lets verify the underlay connectivity and routing across the DCI network.
+The DCI neighbor should be established in addition to the two spine peers and the local MLAG peer. On `s1-brdr1`, check reachability to the remote border's overlay peering address:
 
-1. From `s1-brdr1`, check the IPv4 underlay peering to its neighbor at Site 2, `s2-brdr1`.
+```text
+show ip route 10.250.2.7
+ping 10.250.2.7 source Loopback0
+```
 
-    **Command**
+Repeat from `s1-brdr2` toward `10.250.2.8`. Check the reverse direction from Site 2 toward `10.250.1.7` and `10.250.1.8`. A route and successful ping confirm the underlay can reach the remote gateway addresses.
 
-    ``` text
-    show ip bgp summary
-    ```
-
-    **Expected Output**
-
-    ``` text
-    s1-brdr1#show ip bgp summary
-    BGP summary information for VRF default
-    Router identifier 10.250.1.7, local AS number 65103
-    Neighbor Status Codes: m - Under maintenance
-      Description              Neighbor     V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
-      s1-brdr2                 10.252.1.9   4 65103            103       100    0    0 01:13:03 Estab   21     21
-      s1-spine1_Ethernet7      172.16.1.16  4 65100             98        99    0    0 01:13:03 Estab   7      7
-      s1-spine2_Ethernet7      172.16.1.18  4 65100             96        97    0    0 01:13:04 Estab   7      7
-      s2-brdr1                 172.16.255.1 4 65203             27        26    0    0 00:14:19 Estab   11     11
-    ```
-
-2. From `s1-brdr1`, check its routing table in the default VRF and look for any prefixes learned from peer `172.16.255.1` via interface `Ethernet4`.  We will be looking for anything with a third octet of **.2** which signifies Site 2.
-
-    **Command**
-
-    ``` text
-    show ip route
-    ```
-
-    **Expected Output**
-
-    ``` text
-    s1-brdr1#show ip route
-
-    VRF: default
-    Source Codes:
-          C - connected, S - static, K - kernel,
-          O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
-          E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
-          N2 - OSPF NSSA external type2, B - Other BGP Routes,
-          B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
-          I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
-          A O - OSPF Summary, NG - Nexthop Group Static Route,
-          V - VXLAN Control Service, M - Martian,
-          DH - DHCP client installed default route,
-          DP - Dynamic Policy Route, L - VRF Leaked,
-          G  - gRIBI, RC - Route Cache Route,
-          CL - CBF Leaked Route
-
-    Gateway of last resort:
-    S        0.0.0.0/0 [1/0]
-              via 192.168.0.1, Management1
-
-    B E      10.250.1.1/32 [200/0]
-              via 172.16.1.16, Ethernet2
-    B E      10.250.1.2/32 [200/0]
-              via 172.16.1.18, Ethernet3
-    B E      10.250.1.3/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    B E      10.250.1.4/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    B E      10.250.1.5/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    B E      10.250.1.6/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    C        10.250.1.7/32
-              directly connected, Loopback0
-    B I      10.250.1.8/32 [200/0]
-              via 10.252.1.9, Vlan4093
-    B E      10.250.2.1/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.2/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.3/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.4/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.5/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.6/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.7/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.250.2.8/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    C        10.251.1.8/31
-              directly connected, Vlan4094
-    C        10.252.1.8/31
-              directly connected, Vlan4093
-    B E      10.255.1.3/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    B E      10.255.1.5/32 [200/0]
-              via 172.16.1.16, Ethernet2
-              via 172.16.1.18, Ethernet3
-    C        10.255.1.7/32
-              directly connected, Loopback1
-    B E      10.255.2.3/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.255.2.5/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    B E      10.255.2.7/32 [200/0]
-              via 172.16.255.1, Ethernet4
-    C        172.16.1.16/31
-              directly connected, Ethernet2
-    C        172.16.1.18/31
-              directly connected, Ethernet3
-    C        172.16.255.0/31
-              directly connected, Ethernet4
-    C        192.168.0.0/24
-              directly connected, Management1
-    ```
-
-3. From `s1-brdr2`, check the IPv4 underlay peering to its neighbor at Site 2, `s2-brdr2`.
-
-    **Command**
-
-    ``` text
-    show ip bgp summary
-    ```
-
-    **Expected Output**
-
-    ``` text
-    s1-brdr2#show ip bgp summary
-    BGP summary information for VRF default
-    Router identifier 10.250.1.8, local AS number 65103
-    Neighbor Status Codes: m - Under maintenance
-      Description              Neighbor     V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
-      s1-brdr1                 10.252.1.8   4 65103            110       113    0    0 01:21:29 Estab   21     21
-      s1-spine1_Ethernet8      172.16.1.20  4 65100            107       112    0    0 01:21:30 Estab   7      7
-      s1-spine2_Ethernet8      172.16.1.22  4 65100            112       108    0    0 01:21:29 Estab   7      7
-      s2-brdr2                 172.16.255.3 4 65203             36        36    0    0 00:22:45 Estab   11     11
-    ```
-
-   > If your BGP peerings match those shown above and you have the correct routes in your routing table, the DCI network is successfully connected!
+The DCI carries the IPv4 underlay. Step 6 establishes the remote EVPN gateway sessions across it.
 
 ## Step 6 - Enable EVPN Gateway Functionality
 

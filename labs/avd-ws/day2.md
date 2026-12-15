@@ -817,7 +817,9 @@ git branch -D add-leafs
 
 Congratulations. You have now successfully completed initial fabric builds and day 2 operational changes with AVD.
 
-Continue to the [ANTA validation workshop](validation/README.md). First, restore the completed Day 0 state so the validation exercises start from a known baseline:
+You can now take the optional [AVD and third-party integrations](integrations/README.md) module to learn Jinja and explore the supplied transit router.
+
+Finish with the [ANTA validation workshop](validation/README.md). First, restore the completed Day 0 state so the validation exercises start from a known baseline:
 
 ```bash
 make validation-ready

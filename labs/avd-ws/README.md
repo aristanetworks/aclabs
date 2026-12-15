@@ -4,11 +4,14 @@ Learn network automation on a dual data center EVPN/VXLAN fabric. Choose your st
 
 | Start here | What you will do | Prerequisites |
 | --- | --- | --- |
-| [Automation fundamentals](fundamentals/README.md) | Practice Git, VS Code, YAML, Jinja, and Ansible with the included exercises. | No automation experience required. |
+| [Automation fundamentals](fundamentals/README.md) | Learn YAML through AVD spine, leaf, VLAN/SVI, and endpoint models; practice Git, VS Code, and Ansible. | No automation experience required. |
 | [AVD workshops](avd.md) | Explore the AVD data models, [deploy the dual-DC fabric](day0.md), then practice [Day 2 operations](day2.md). | Familiarity with YAML and Ansible, or the fundamentals workshop. |
+| [AVD and third-party integrations](integrations/README.md) (optional) | Explore the supplied transit router and render its configuration with AVD structured data and Jinja. | Complete AVD Day 0 and Day 2 first. |
 | [ANTA validation workshop](validation/README.md) | Build inventories and catalogs, run ANTA, and generate tests with AVD. | Restore the Day 0 starting point with the command below after Day 2, or use it to start here directly. |
 
 The full learning path is **Fundamentals → AVD Day 0 → AVD Day 2 → Validation**. After completing Day 2, reset the fabric to the completed Day 0 state so everyone begins validation from the same known starting point. Each workshop also works as a separate starting point.
+
+Take the optional integrations module between Day 2 and validation. The main AVD workshops use the preconfigured DCI transport without requiring students to configure it or learn its implementation.
 
 ## Open the lab
 
@@ -54,11 +57,12 @@ After the reset, continue to the [validation workshop](validation/README.md). Re
 
 | Location | Contents |
 | --- | --- |
-| `fundamentals/` | Fundamentals guides, sample configurations, Ansible roles, and Jinja/YAML exercises. |
+| `fundamentals/` | Git and editor guides, YAML exercises using AVD inputs, completed answers, and Ansible playbooks. |
 | `avd.md`, `day0.md`, `day2.md` | AVD overview, initial deployment, and ongoing operations. |
+| `integrations/`, `sites/core/` | Optional third-party integration guide, custom node model, Jinja template, and build/deploy playbooks. |
 | `validation/` | ANTA and AVD validation guides, starter tests, and example custom catalogs. |
 | `sites/`, `global_vars/`, `playbooks/` | Shared AVD inventories, inputs, and build/deploy/validate playbooks. |
 | `checkpoints/dual-dc-day0/` | Completed Day 0 input files for the validation shortcut. |
-| `clab/` | Shared topology and startup configurations, including preconfigured cores and hosts. |
+| `clab/` | Shared topology and startup configurations, including the preconfigured DCI transport and hosts. |
 
 Run `make help` for available commands. The workshop adapts Arista's fundamentals and NET_TESTING material for this environment; see [sources and adaptation notes](SOURCES.md).

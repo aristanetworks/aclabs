@@ -56,9 +56,9 @@ Check that VLAN 40 is present after the merge. No switch configuration has been 
 
 ## Optional: collaborate through GitHub
 
-The upstream workshop also practices forking, cloning, pushing a branch, and opening a pull request. To do that exercise, fork [ci-workshops-fundamentals](https://github.com/aristanetworks/ci-workshops-fundamentals) into your own account, clone your fork into a separate directory, and create an `add-vlan-40` branch. Add VLAN 40 to `avd/vlans.yml`, commit it, push that branch to your fork, and open a pull request there. Review the diff before merging.
+The upstream workshop also practices forking, cloning, pushing a branch, and opening a pull request. To do that exercise, fork [ci-workshops-avd](https://github.com/aristanetworks/ci-workshops-avd) into your own account, clone your fork into a separate directory, and create an `add-vlan-40` branch. Add VLAN 40 to `labs/L3LS_EVPN/sites/site_1/group_vars/SITE1_NETWORK_SERVICES.yml`, commit it, push that branch to your fork, and open a pull request there. Review the diff before merging.
 
-The included [avd/vlans.yml](avd/vlans.yml) shows the same YAML data model. The [upstream Git guide](https://github.com/aristanetworks/atd-docs/blob/main/2026.3.0/docs/automation/fundamentals/git.md) covers the GitHub workflow in detail.
+The included [Site 1 service-model answer](yaml/answers/SITE1_NETWORK_SERVICES.yml) introduces the AVD service data used in the YAML workshop. The [upstream Git guide](https://github.com/aristanetworks/atd-docs/blob/main/2026.3.0/docs/automation/fundamentals/git.md) covers the GitHub workflow in detail.
 
 Return to the workshop root:
 
