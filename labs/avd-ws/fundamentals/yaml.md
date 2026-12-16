@@ -199,7 +199,7 @@ The second `- name` aligns with the first server's `- name`. Each adapter's port
 YAML parsing checks indentation and document structure. From the workshop root:
 
 ```bash
-python3 -c 'from pathlib import Path; import yaml; [yaml.safe_load(p.read_text()) for p in Path("fundamentals/yaml/group_vars").glob("*.yml")]; print("YAML syntax is valid")'
+make check-yaml
 ```
 
 YAML syntax alone does not check whether a field is supported by AVD. A document with `enabled: perhaps` is valid YAML, but its value does not meet the boolean requirement for an AVD SVI. This parser can also silently keep the last value of a duplicate key, so check that each key appears only once in its mapping.

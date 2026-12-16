@@ -104,6 +104,10 @@ anta-site-2: ## Run the workshop ANTA catalog against Site 2
 build-yaml: ## Build the YAML workshop's Site 1 data locally
 	ansible-playbook playbooks/build.yml -i fundamentals/yaml/inventory.yml -e "target_hosts=SITE1_FABRIC"
 
+.PHONY: check-yaml
+check-yaml: ## Check the YAML workshop's Site 1 data locally
+	python3 -c 'from pathlib import Path; import yaml; [yaml.safe_load(p.read_text()) for p in Path("fundamentals/yaml/group_vars").glob("*.yml")]; print("YAML syntax is valid")'
+
 ########################################################
 # Optional AVD and third-party integrations module
 ########################################################
