@@ -105,7 +105,7 @@ make validate-site-2
 
 If you already created catalogs with these names, merge the `anta.tests.logging` entries into them instead of replacing your tests. Leave the existing `reachability.yml` files in place.
 
-AVD 6.4 merges the files in a site's `anta/user_catalogs/` directory. The filename is descriptive; it does not select an Ansible group. These unfiltered logging tests run on every device selected by the fabric play. They should fail before deployment. Deploy both sites and rerun validation:
+AVD 6.5 merges the files in a site's `anta/user_catalogs/` directory. The filename is descriptive; it does not select an Ansible group. These unfiltered logging tests run on every device selected by the fabric play. They should fail before deployment. Deploy both sites and rerun validation:
 
 ```bash
 make deploy-site-1 deploy-site-2
@@ -143,7 +143,7 @@ In the role's `vars` in `playbooks/validate.yml`, you can skip selected generate
 
 This affects AVD-generated catalogs. It does not suppress tests explicitly added to a user catalog. Remove a custom test from that catalog if it should no longer run.
 
-To omit successful and skipped rows from the report with AVD 6.4, use:
+To omit successful and skipped rows from the report with AVD 6.5, use:
 
 ```yaml
         anta_report_exclude_statuses: [success, skipped]

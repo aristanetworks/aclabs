@@ -328,8 +328,6 @@ ansible-galaxy collection list arista.eos
 ansible-galaxy collection list arista.avd
 ```
 
-The workshop pins AVD to **6.4.0**. The other collection versions come from the supplied environment. Use the installed versions when comparing behavior with documentation.
-
 On a separate system, collections can be installed with `ansible-galaxy collection install <namespace.collection>`. The workshop environment already contains the required collections, so continue with the installed versions.
 
 ### Roles and the AVD workflow

@@ -306,7 +306,7 @@ In a multi-site environment, some variables can be applied to all sites. They in
 
 For example, in our lab, we use a global variable file `global_vars/global_dc_vars.yml`.
 
-AVD provides a [`global_vars`](https://avd.arista.com/6.4/docs/plugins/Vars_plugins/global_vars.html#global_vars) plugin that enables the use of global variables.
+AVD provides a [`global_vars`](https://avd.arista.com/6.5/docs/plugins/Vars_plugins/global_vars.html#global_vars) plugin that enables the use of global variables.
 
 The `global_vars` plugin must be enabled in the `ansible.cfg` file as shown below:
 
@@ -397,7 +397,7 @@ AVD provides a network-wide data model that is typically broken into multiple gr
 
 ### Fabric Topology
 
-The physical fabric topology is defined by providing interface links between the spine and leaf nodes. The `group_vars/SITE1_FABRIC.yml` file defines this portion of the data model. In our lab, the spines provide layer 3 routing across the P2P links to the spines, as well as BGP for underlay and EVPN overlay, using a node type called `spine`. The leaf nodes are layer 3 and use node type `l3leaf`. An AVD L3LS design type provides many different node key types. AVD Node Type documentation can be found **[here](https://avd.arista.com/6.4/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#node-type-variables)**.
+The physical fabric topology is defined by providing interface links between the spine and leaf nodes. The `group_vars/SITE1_FABRIC.yml` file defines this portion of the data model. In our lab, the spines provide layer 3 routing across the P2P links to the spines, as well as BGP for underlay and EVPN overlay, using a node type called `spine`. The leaf nodes are layer 3 and use node type `l3leaf`. An AVD L3LS design type provides many different node key types. AVD Node Type documentation can be found **[here](https://avd.arista.com/6.5/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#node-type-variables)**.
 
 #### Spine and Leaf Nodes
 
@@ -520,7 +520,7 @@ tenants:
 
 ### Connected Endpoints
 
-The Fabric must define ports for southbound interfaces toward connected endpoints such as servers, appliances, firewalls, and other networking devices in the data center. This section uses port profiles and connected endpoints called `servers`. Documentation for [port_profiles](https://avd.arista.com/6.4/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#port-profiles-settings) and [connected endpoints](https://avd.arista.com/6.4/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#connected-endpoints-keys-settings) is available to see all the options available.
+The Fabric must define ports for southbound interfaces toward connected endpoints such as servers, appliances, firewalls, and other networking devices in the data center. This section uses port profiles and connected endpoints called `servers`. Documentation for [port_profiles](https://avd.arista.com/6.5/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#port-profiles-settings) and [connected endpoints](https://avd.arista.com/6.5/ansible_collections/arista/avd/roles/eos_designs/docs/data-models.html#connected-endpoints-keys-settings) is available to see all the options available.
 
 The following data model defines two port profiles: PP-VLAN10 and PP-VLAN20. They define an access port profile for VLANs `10` and `20`, respectively. In addition, two server endpoints (s1-host1 and s1-host2) are created to use these port profiles. There are optional and required fields. The optional fields are used for port descriptions in the EOS intended configurations.
 

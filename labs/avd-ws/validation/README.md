@@ -2,8 +2,6 @@
 
 Validate the shared dual-DC fabric with Arista Network Test Automation (ANTA), then use AVD to generate device-specific test catalogs from your intended configuration.
 
-This workshop adapts [NET_TESTING](https://github.com/aristanetworks/ci-workshops-avd/tree/main/labs/NET_TESTING) and the [ATD 2026.3.0 validation guides](https://github.com/aristanetworks/atd-docs/tree/main/2026.3.0/docs/automation/validation) for the existing Containerlab environment and AVD 6.4.0.
-
 ## Prepare the validation starting point
 
 Validation is the final workshop, after [AVD Day 0](../day0.md) and [AVD Day 2](../day2.md). To give everyone the same starting point, restore the completed Day 0 state before beginning. You can also use this command to skip directly to validation in a fresh lab.
