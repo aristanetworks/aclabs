@@ -29,6 +29,16 @@ Wait for the lab startup to finish. If you are running in an existing compatible
 
 Device credentials are **arista / arista**. Connect with `ssh arista@s1-leaf1` or the supplied `s1-leaf1` alias. See the [device inventory and topology](avd.md#lab-inventory) for addresses.
 
+## Follow the workshop guides
+
+The [fundamentals guide](fundamentals/README.md) takes you through Git, VS Code, YAML, and Ansible in that order. Git and VS Code use the supplied configuration samples. YAML uses the Site 1 AVD models, and Ansible introduces inventories, variable precedence, playbooks, modules, collections, and roles before applying a banner to the fabric switches.
+
+![Workshop exercise directories and the commands run from the workshop root](assets/workshop_workspace.svg)
+
+Each guide states where to run its commands. Git and VS Code work in `fundamentals/samplefiles/`; the Ansible guide works in `fundamentals/ansible/`. Return to the workshop root before beginning the next guide. Run `make check-yaml`, `make build-yaml`, and other workshop `make` commands from that root.
+
+After fundamentals, continue through [AVD Day 0](day0.md) and [Day 2](day2.md). The optional [integrations module](integrations/README.md) follows Day 2. Finish with validation using the reset below.
+
 ## Prepare for validation
 
 After completing [AVD Day 2](day2.md), run the following command to restore the **completed Day 0 state** for validation. Use the same command if you want to skip the AVD workshops and start directly with validation:

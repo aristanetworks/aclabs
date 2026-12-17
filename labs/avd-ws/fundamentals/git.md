@@ -1,6 +1,6 @@
 # Getting started with Git
 
-![Git Logo Light](../assets/git_logo_lightbg.png#only-light)
+![Git logo](../assets/git_logo_lightbg.png)
 
 ## Introduction
 
@@ -37,9 +37,9 @@ Configuration - [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](
 
 ### Setup
 
-When setting up Git for the first time, you must configure your Identity with a name and email address. This is used to add your signature to commits. Additionally, set the default branch name to `main`.
+When setting up Git for the first time, configure your author name and email address. Git records these values in your commits; they do not create a cryptographic signature. Also, set the default branch name to `main`.
 
-Run the following commands from the Terminal in your ATD Lab Programmability IDE.
+Run the following commands in the integrated terminal of the workshop's VS Code environment. Start from the workshop root: `/avd-ws` in the lab container, or `labs/avd-ws` in a repository checkout.
 
 Set your name:
 
@@ -59,18 +59,15 @@ Set default branch name to `main`:
 git config --global init.defaultbranch main
 ```
 
-#### Programmability IDE (VS Code)
+#### Workshop workspace
 
-![Programmability IDE](../assets/git_programmability_ide.png)
+![Workshop directories for the Git, VS Code, YAML, and Ansible exercises](../assets/workshop_workspace.svg)
 
 Verify your configuration:
 
 ``` bash
 git config --global --list
 ```
-
-> Press `q` to quit viewing the log.
-
 
 ## Git
 
@@ -85,7 +82,7 @@ cd fundamentals/samplefiles
 git init
 ```
 
-Notice your CLI prompt changed.
+Your terminal prompt may show the current branch after initialization, depending on the shell configuration.
 
 The directory is now initialized as a Git repository, and the following hidden sub-directory `.git/` was created. It holds version control information for your repository.
 
@@ -120,7 +117,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 ### Stage Your Changes
 
-When you want to track files, you first need to stage them. The above output gives you a clue about the command needed to stage the changes. You can specify individual files or add all files with a wildcard period `.`
+When you want to track files, you first need to stage them. The output above shows the command needed to stage changes. You can specify individual files or use `.` to stage all changes in the current directory and its subdirectories.
 
 To stage all file changes:
 
@@ -217,7 +214,7 @@ Switch to this new branch:
 git switch update-hostnames
 ```
 
-Using the IDE, open each switch config file and update the hostname by removing the prefix `s1-`. Changes are auto-saved.
+Using the editor, open each sample switch configuration and remove the `s1-` prefix from its hostname. Save each file before running `git diff`; automatic saving depends on your editor settings.
 
 **Example: spine1.cfg** - change hostname from `s1-spine1` to `spine1`.
 
@@ -258,6 +255,12 @@ Now that your changes are merged, you can safely delete the `update-hostnames` b
 
 ``` bash
 git branch -d update-hostnames
+```
+
+Return to the workshop root before starting the next guide:
+
+```bash
+cd ../..
 ```
 
 Continue to [VS Code](vscode.md).

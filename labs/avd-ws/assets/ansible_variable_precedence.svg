@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="445" viewBox="0 0 1100 445" role="img" aria-labelledby="title desc">
+<title id="title">Banner variable precedence</title>
+<desc id="desc">For this exercise, shared WORKSHOP_FABRIC group variables are overridden by Site 1 group variables, then s1-leaf1 host variables. Command-line extra variables override all three sources.</desc>
+<rect width="1100" height="445" fill="#fff"/>
+<text x="550" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#19354b">Banner variable precedence in this exercise</text>
+<text x="550" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#19354b">For the same variable, a value on the right overrides a value on the left.</text>
+<rect x="20" y="130" width="235" height="190" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="137.5" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#19354b">Shared group</text>
+<text x="137.5" y="210" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b">group_vars/</text>
+<text x="137.5" y="232" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b">WORKSHOP_FABRIC.yml</text>
+<text x="137.5" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#19354b">All fabric switches</text>
+<path d="M258 225 H288 M280 217 L288 225 L280 233" fill="none" stroke="#6f8fa7" stroke-width="2"/>
+<rect x="295" y="130" width="235" height="190" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="412.5" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#19354b">Site group</text>
+<text x="412.5" y="210" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b">group_vars/S1.yml</text>
+<text x="412.5" y="232" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b"></text>
+<text x="412.5" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#19354b">Site 1 switches</text>
+<path d="M533 225 H563 M555 217 L563 225 L555 233" fill="none" stroke="#6f8fa7" stroke-width="2"/>
+<rect x="570" y="130" width="235" height="190" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="687.5" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#19354b">Host</text>
+<text x="687.5" y="210" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b">host_vars/s1-leaf1.yml</text>
+<text x="687.5" y="232" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b"></text>
+<text x="687.5" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#19354b">Only s1-leaf1</text>
+<path d="M808 225 H838 M830 217 L838 225 L830 233" fill="none" stroke="#6f8fa7" stroke-width="2"/>
+<rect x="845" y="130" width="235" height="190" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="962.5" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#19354b">Extra variables</text>
+<text x="962.5" y="210" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b">-e banner_text=...</text>
+<text x="962.5" y="232" text-anchor="middle" font-family="monospace" font-size="14" font-weight="400" fill="#19354b"></text>
+<text x="962.5" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#19354b">Hosts selected by the play</text>
+<text x="550" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#19354b">Lower precedence → Higher precedence</text>
+<text x="550" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#19354b">This example shows the banner sources used here; Ansible supports additional sources.</text>
+</svg>

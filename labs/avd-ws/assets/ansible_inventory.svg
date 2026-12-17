@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+<title id="title">Workshop Ansible inventory</title>
+<desc id="desc">WORKSHOP_FABRIC has children S1 and S2. Each site has a SPINES group with two switches and a LEAFS group with four rack leaves and two borders. There are 16 managed switches.</desc>
+<rect width="1100" height="650" fill="#fff"/>
+<text x="550" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#19354b">Ansible exercise inventory</text>
+<text x="550" y="65" text-anchor="middle" font-family="monospace" font-size="16" font-weight="400" fill="#19354b">fundamentals/ansible/inventory/inventory.yml</text>
+<rect x="375" y="95" width="350" height="60" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="550" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19354b">WORKSHOP_FABRIC</text>
+<path d="M550 155 V185 H275 V220 M550 185 H825 V220" fill="none" stroke="#6f8fa7" stroke-width="2"/>
+<rect x="20" y="220" width="510" height="360" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="275" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19354b">S1</text>
+<rect x="40" y="280" width="180" height="265" rx="12" fill="#f2faef" stroke="#65a45b" stroke-width="2"/>
+<rect x="240" y="280" width="270" height="265" rx="12" fill="#fff5e6" stroke="#bc9354" stroke-width="2"/>
+<text x="130" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#19354b">S1_SPINES</text>
+<text x="375" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#19354b">S1_LEAFS</text>
+<text x="130" y="365" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-spine1</text>
+<text x="130" y="405" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-spine2</text>
+<text x="375" y="350" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-leaf1</text>
+<text x="375" y="382" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-leaf2</text>
+<text x="375" y="414" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-leaf3</text>
+<text x="375" y="446" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-leaf4</text>
+<text x="375" y="478" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-brdr1</text>
+<text x="375" y="510" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s1-brdr2</text>
+<rect x="570" y="220" width="510" height="360" rx="12" fill="#eef6fc" stroke="#4b83a8" stroke-width="2"/>
+<text x="825" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19354b">S2</text>
+<rect x="590" y="280" width="180" height="265" rx="12" fill="#f2faef" stroke="#65a45b" stroke-width="2"/>
+<rect x="790" y="280" width="270" height="265" rx="12" fill="#fff5e6" stroke="#bc9354" stroke-width="2"/>
+<text x="680" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#19354b">S2_SPINES</text>
+<text x="925" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#19354b">S2_LEAFS</text>
+<text x="680" y="365" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-spine1</text>
+<text x="680" y="405" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-spine2</text>
+<text x="925" y="350" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-leaf1</text>
+<text x="925" y="382" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-leaf2</text>
+<text x="925" y="414" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-leaf3</text>
+<text x="925" y="446" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-leaf4</text>
+<text x="925" y="478" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-brdr1</text>
+<text x="925" y="510" text-anchor="middle" font-family="monospace" font-size="18" font-weight="400" fill="#19354b">s2-brdr2</text>
+<text x="550" y="617" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#19354b">16 managed switches · 8 per site · Groups show membership, not physical links</text>
+</svg>
