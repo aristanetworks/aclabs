@@ -209,13 +209,13 @@ Now lets jump into one of the nodes, `s1-leaf1`, and check that our new VLAN SVI
     **Command**
 
     ``` text
-    show run interface vxlan 1
+    show run interfaces vxlan1
     ```
 
     **Expected Output**
 
     ``` text
-    s1-leaf1#show run interface vxlan 1
+    s1-leaf1#show run interfaces vxlan1
     interface Vxlan1
       description s1-leaf1_VTEP
       vxlan source-interface Loopback1
@@ -231,13 +231,13 @@ Now lets jump into one of the nodes, `s1-leaf1`, and check that our new VLAN SVI
     **Command**
 
     ``` text
-    show interface vxlan 1
+    show interfaces vxlan1
     ```
 
     **Expected Output**
 
     ``` text
-    s1-leaf1#show interface vxlan 1
+    s1-leaf1#show interfaces vxlan1
     Vxlan1 is up, line protocol is up (connected)
       Hardware is Vxlan
       Description: s1-leaf1_VTEP
@@ -483,22 +483,20 @@ make build-site-1 deploy-site-1
 ```
 
 ```text
-s1-leaf1#show ip int b
+s1-leaf1#show ip interface brief
                                                                                 Address
 Interface         IP Address            Status       Protocol            MTU    Owner
 ----------------- --------------------- ------------ -------------- ----------- -------
-Ethernet2         172.16.1.1/31         up           up                 1500
-Ethernet3         172.16.1.3/31         up           up                 1500
+Ethernet2         172.16.1.1/31         up           up                 9214
+Ethernet3         172.16.1.3/31         up           up                 9214
 Loopback0         10.250.1.3/32         up           up                65535
 Loopback1         10.255.1.3/32         up           up                65535
 Management1       192.168.0.12/24       up           up                 1500
 Vlan10            10.10.10.1/24         up           up                 1500
-Vlan3009          10.252.1.0/31         up           up                 1500
-Vlan4093          10.252.1.0/31         up           up                 1500
-Vlan4094          10.251.1.0/31         up           up                 1500
+Vlan3009          10.252.1.0/31         up           up                 9214
+Vlan4093          10.252.1.0/31         up           up                 9214
+Vlan4094          10.251.1.0/31         up           up                 9214
 Vlan4097          unassigned            up           up                 9164
-
-s1-leaf1#
 ```
 
 We can see the only VLAN deployed is 10.
@@ -571,15 +569,15 @@ s1-leaf3#show ip int b
                                                                                 Address
 Interface         IP Address            Status       Protocol            MTU    Owner
 ----------------- --------------------- ------------ -------------- ----------- -------
-Ethernet2         172.16.1.9/31         up           up                 1500
-Ethernet3         172.16.1.11/31        up           up                 1500
+Ethernet2         172.16.1.9/31         up           up                 9214
+Ethernet3         172.16.1.11/31        up           up                 9214
 Loopback0         10.250.1.5/32         up           up                65535
 Loopback1         10.255.1.5/32         up           up                65535
 Management1       192.168.0.14/24       up           up                 1500
 Vlan20            10.20.20.1/24         up           up                 1500
-Vlan3009          10.252.1.4/31         up           up                 1500
-Vlan4093          10.252.1.4/31         up           up                 1500
-Vlan4094          10.251.1.4/31         up           up                 1500
+Vlan3009          10.252.1.4/31         up           up                 9214
+Vlan4093          10.252.1.4/31         up           up                 9214
+Vlan4094          10.251.1.4/31         up           up                 9214
 Vlan4097          unassigned            up           up                 9164
 
 s1-leaf3#

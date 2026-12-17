@@ -175,13 +175,13 @@ These outputs were taken from `s1-leaf1`:
                                                                                     Address
     Interface         IP Address            Status       Protocol            MTU    Owner
     ----------------- --------------------- ------------ -------------- ----------- -------
-    Ethernet2         172.16.1.1/31         up           up                 1500
-    Ethernet3         172.16.1.3/31         up           up                 1500
+    Ethernet2         172.16.1.1/31         up           up                 9214
+    Ethernet3         172.16.1.3/31         up           up                 9214
     Loopback0         10.250.1.3/32         up           up                65535
     Loopback1         10.255.1.3/32         up           up                65535
     Management1       192.168.0.12/24       up           up                 1500
-    Vlan4093          10.252.1.0/31         up           up                 1500
-    Vlan4094          10.251.1.0/31         up           up                 1500
+    Vlan4093          10.252.1.0/31         up           up                 9214
+    Vlan4094          10.251.1.0/31         up           up                 9214
     ```
 
 3. Check eBGP/iBGP peerings for IPv4 underlay routing.
@@ -199,10 +199,10 @@ These outputs were taken from `s1-leaf1`:
     BGP summary information for VRF default
     Router identifier 10.250.1.3, local AS number 65101
     Neighbor Status Codes: m - Under maintenance
-      Description              Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
-      s1-leaf2                 10.252.1.1 4 65101             15        14    0    0 00:02:29 Estab   10     10
-      s1-spine1_Ethernet2      172.16.1.0 4 65100             13        18    0    0 00:02:30 Estab   7      7
-      s1-spine2_Ethernet2      172.16.1.2 4 65100             15        14    0    0 00:02:29 Estab   7      7
+      Description              Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+      s1-leaf2_Vlan4093        10.252.1.1 4 65101             11        11    0    0 00:03:16 Estab   10     10     10
+      s1-spine1_Ethernet2      172.16.1.0 4 65100             13        13    0    0 00:03:21 Estab   7      7      10
+      s1-spine2_Ethernet2      172.16.1.2 4 65100             14        10    0    0 00:03:21 Estab   7      7      4
     ```
 
 4. Check eBGP/iBGP peerings for the EVPN overlay.
@@ -220,9 +220,9 @@ These outputs were taken from `s1-leaf1`:
     BGP summary information for VRF default
     Router identifier 10.250.1.3, local AS number 65101
     Neighbor Status Codes: m - Under maintenance
-      Description              Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
-      s1-spine1                10.250.1.1 4 65100              5         5    0    0 00:01:39 Estab   0      0
-      s1-spine2                10.250.1.2 4 65100              5         6    0    0 00:01:40 Estab   0      0
+      Description              Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc PfxAdv
+      s1-spine1_Loopback0      10.250.1.1 4 65100              7         7    0    0 00:03:25 Estab   0      0      0
+      s1-spine2_Loopback0      10.250.1.2 4 65100              8         8    0    0 00:03:26 Estab   0      0      0
     ```
 
     > The basic fabric with MLAG peers, P2P routed links between leaf nodes and spines, eBGP/iBGP IPv4 underlay peerings, and eBGP/iBGP EVPN overlay peerings is now created. Next up, we will add VLAN and SVI services to the fabric.
@@ -262,20 +262,20 @@ Now lets go back to node `s1-leaf1` and verify the new SVIs exist. Check their I
     **Expected Output**
 
     ``` text
-    s1-leaf1#show ip int b
+    s1-leaf1#show ip interface brief
                                                                                     Address
     Interface         IP Address            Status       Protocol            MTU    Owner
     ----------------- --------------------- ------------ -------------- ----------- -------
-    Ethernet2         172.16.1.1/31         up           up                 1500
-    Ethernet3         172.16.1.3/31         up           up                 1500
+    Ethernet2         172.16.1.1/31         up           up                 9214
+    Ethernet3         172.16.1.3/31         up           up                 9214
     Loopback0         10.250.1.3/32         up           up                65535
     Loopback1         10.255.1.3/32         up           up                65535
     Management1       192.168.0.12/24       up           up                 1500
     Vlan10            10.10.10.1/24         up           up                 1500
     Vlan20            10.20.20.1/24         up           up                 1500
-    Vlan3009          10.252.1.0/31         up           up                 1500
-    Vlan4093          10.252.1.0/31         up           up                 1500
-    Vlan4094          10.251.1.0/31         up           up                 1500
+    Vlan3009          10.252.1.0/31         up           up                 9214
+    Vlan4093          10.252.1.0/31         up           up                 9214
+    Vlan4094          10.251.1.0/31         up           up                 9214
     Vlan4097          unassigned            up           up                 9164
     ```
 
@@ -296,13 +296,13 @@ Neighbor Status Codes: m - Under maintenance
     **Command**
 
     ```text
-    show run interface vxlan 1
+    show run interfaces vxlan1
     ```
 
     **Expected Output**
 
       ```text
-      s1-leaf1#show run int vxlan 1
+      s1-leaf1#show run interfaces vxlan1
       interface Vxlan1
         description s1-leaf1_VTEP
         vxlan source-interface Loopback1
@@ -318,13 +318,13 @@ Neighbor Status Codes: m - Under maintenance
     **Command**
 
     ```text
-    show interface vxlan1
+    show interfaces vxlan1
     ```
 
     **Expected Output**
 
     ```text
-    s1-leaf1#show interfaces vxlan 1
+    s1-leaf1#show interfaces vxlan1
     Vxlan1 is up, line protocol is up (connected)
       Hardware is Vxlan
       Description: s1-leaf1_VTEP
@@ -773,7 +773,7 @@ From nodes `s1-brdr1` and `s1-brdr2`, we can check the following show commands.
     **s1-brdr1**
 
     ``` text
-    s1-brdr1#show bgp evpn summ
+    s1-brdr1#show bgp evpn summary
     BGP summary information for VRF default
     Router identifier 10.250.1.7, local AS number 65103
     Neighbor Status Codes: m - Under maintenance
