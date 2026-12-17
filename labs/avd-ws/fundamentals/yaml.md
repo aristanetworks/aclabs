@@ -244,6 +244,6 @@ cp fundamentals/yaml/answers/*.yml fundamentals/yaml/group_vars/
 make build-yaml
 ```
 
-## Continue to the AVD workshop
+## Continue to the Ansible workshop
 
-You have worked with the same node, service, and endpoint data structures used in AVD Day 0. Continue to [Ansible fundamentals](ansible.md), then the [AVD workshop overview](../avd.md). The deployment exercises use `sites/site_1/` and `sites/site_2/` and guide you through enabling these services on the running fabric.
+You have worked with the same node, service, and endpoint data structures used in AVD Day 0. Continue to [Ansible fundamentals](ansible.md).

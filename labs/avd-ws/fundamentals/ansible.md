@@ -224,23 +224,23 @@ Open [playbooks/hello_world.yml](ansible/playbooks/hello_world.yml):
   connection: local
   gather_facts: false
   vars:
-    name: Mr.T
+    student: Mr.T
 
   tasks:
 
     - name: Say Hello
       debug:
-        msg: "Hello {{ name | default('you!') }}"
+        msg: "Hello {{ student | default('you!') }}"
 ```
 
 Run it twice:
 
 ```bash
 ansible-playbook playbooks/hello_world.yml
-ansible-playbook playbooks/hello_world.yml -e 'name=Arista'
+ansible-playbook playbooks/hello_world.yml -e 'student=Arista'
 ```
 
-The first run uses `name: Mr.T` from the play and prints `Hello Mr.T`. The second uses the command-line extra variable and prints `Hello Arista`. The `-e` option, also called `--extra-vars`, takes precedence over the play variable in this example.
+The first run uses `student: Mr.T` from the play and prints `Hello Mr.T`. The second uses the command-line extra variable and prints `Hello Arista`. The `-e` option, also called `--extra-vars`, takes precedence over the play variable in this example.
 
 The play targets `localhost`, uses a local connection, and prints a message with the `debug` module. It does not connect to the switches.
 

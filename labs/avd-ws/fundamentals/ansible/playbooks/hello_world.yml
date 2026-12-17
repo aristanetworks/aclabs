@@ -5,10 +5,10 @@
   connection: local
   gather_facts: false
   vars:
-    name: Mr.T
+    student: Mr.T
 
   tasks:
 
     - name: Say Hello
       debug:
-        msg: "Hello {{ name | default('you!') }}"
+        msg: "Hello {{ student | default('you!') }}"

@@ -113,9 +113,10 @@ The extension starts (or attaches to) a development container running a well def
 
 For a local setup, follow the current [Dev Containers system requirements](https://code.visualstudio.com/docs/devcontainers/containers#_system-requirements) and the [acLabs quickstart](../../../docs/quickstart.md). Select the `avd-ws` devcontainer configuration; it mounts this workshop at `/avd-ws` and supplies the automation tools. If you use the hosted workshop environment, the lab platform supplies the container runtime.
 
-Before continuing, return to the workshop root in the terminal. If you are still in `fundamentals/samplefiles/`, run:
+Before continuing, delete the `.git` folder and return to the workshop root in the terminal. If you are still in `fundamentals/samplefiles/`, run:
 
 ```bash
+rm -rf .git
 cd ../..
 ```
 
