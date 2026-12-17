@@ -2,6 +2,7 @@
   "freeTextAnnotations": [],
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
   "groupStyleAnnotations": [],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
@@ -79,28 +80,28 @@
       "id": "s2-leaf1",
       "position": {
         "x": 80,
-        "y": 200
+        "y": 220
       }
     },
     {
       "id": "s2-leaf2",
       "position": {
         "x": 180,
-        "y": 200
+        "y": 220
       }
     },
     {
       "id": "s2-leaf3",
       "position": {
         "x": 260,
-        "y": 200
+        "y": 220
       }
     },
     {
       "id": "s2-leaf4",
       "position": {
         "x": 360,
-        "y": 200
+        "y": 220
       }
     },
     {
