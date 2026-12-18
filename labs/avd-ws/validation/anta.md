@@ -63,7 +63,7 @@ Explore output options:
 anta nrfu -i sites/site_1/anta_inventory.yml -c validation/tests/all.yml --hide skipped table
 anta nrfu -i sites/site_1/anta_inventory.yml -c validation/tests/all.yml table --group-by device
 mkdir -p validation/reports
-anta nrfu -i sites/site_1/anta_inventory.yml -c validation/tests/all.yml json --output validation/reports/site_1.json
+anta nrfu -i sites/site_1/anta_inventory.yml -c validation/tests/all.yml md-report --md-output validation/reports/site_1.md
 ```
 
 A failing run can return a nonzero exit code. Review its output before continuing. Re-run Site 2 separately if the first `make` target stops on a failed test.

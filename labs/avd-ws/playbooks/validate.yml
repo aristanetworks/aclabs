@@ -12,3 +12,10 @@
       vars:
         user_catalogs_enabled: true
         anta_report_expand_results: true
+        ### Optional: Uncomment to skip specific tests from the AVD Catalogs
+        # avd_catalogs_filters:
+        #   - skip_tests:
+        #       - VerifyNTP
+        #       - VerifyInterfaceDiscards
+        #       - VerifyLoggingErrors
+        #       - VerifyFileSystemUtilization

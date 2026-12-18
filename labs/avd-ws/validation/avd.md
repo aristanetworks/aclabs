@@ -28,7 +28,7 @@ A dry run proves catalog generation only. It does not validate the running netwo
 
 ## Diagnose a topology mismatch
 
-The upstream lab starts with an incorrect border uplink mapping. Here we introduce that error explicitly after establishing a healthy baseline.
+Introducing a topology fault.
 
 1. In `sites/site_1/group_vars/SITE1_FABRIC.yml`, find **s1-brdr1**. Change its `uplink_switch_interfaces` from `[Ethernet7, Ethernet7]` to `[Ethernet6, Ethernet6]`. Leave s1-brdr2 unchanged.
 2. Build and deploy Site 1, then validate. Run validation separately so you can inspect any deployment failure first.
@@ -138,7 +138,7 @@ In the role's `vars` in `playbooks/validate.yml`, you can skip selected generate
 
 ```yaml
         avd_catalogs_filters:
-          - skip_tests: [VerifyMemoryUtilization, VerifyLoggingErrors]
+          - skip_tests: [VerifyFileSystemUtilization, VerifyLoggingErrors]
 ```
 
 This affects AVD-generated catalogs. It does not suppress tests explicitly added to a user catalog. Remove a custom test from that catalog if it should no longer run.
@@ -149,7 +149,7 @@ To omit successful and skipped rows from the report with AVD 6.5, use:
         anta_report_exclude_statuses: [success, skipped]
 ```
 
-This changes report visibility, not which tests execute. Restore full reporting after troubleshooting. Older workshop examples use a different report-filter variable; use the one above for this lab.
+This changes report visibility, not which tests execute. Restore full reporting after troubleshooting.
 
 ## Workshop complete
 
