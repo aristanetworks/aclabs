@@ -109,9 +109,7 @@ The [Dev Container extension](https://marketplace.visualstudio.com/items?itemNam
 
 The extension starts (or attaches to) a development container running a well defined tool and runtime stack. Workspace files can be mounted into the container from the local file system, or copied or cloned into it once the container is running. Extensions are installed and run inside the container where they have full access to the tools, platform, and file system.
 
-### Dev Container System Requirements
-
-For a local setup, follow the current [Dev Containers system requirements](https://code.visualstudio.com/docs/devcontainers/containers#_system-requirements) and the [acLabs quickstart](../../../docs/quickstart.md). Select the `avd-ws` devcontainer configuration; it mounts this workshop at `/avd-ws` and supplies the automation tools. If you use the hosted workshop environment, the lab platform supplies the container runtime.
+## Wrap up and continue to YAML
 
 Before continuing, delete the `.git` folder and return to the workshop root in the terminal. If you are still in `fundamentals/samplefiles/`, run:
 

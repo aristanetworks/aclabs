@@ -108,7 +108,7 @@ uplink_switches:
   - s1-spine2
 ```
 
-Explain why `uplink_switch_interfaces: [Ethernet2, Ethernet2]` contains two entries even though both strings match. The first refers to the first uplink switch; the second refers to the second switch. List order matters for these paired fields.
+Why does `uplink_switch_interfaces: [Ethernet2, Ethernet2]` contain two entries even though both strings match? The first refers to the first uplink switch; the second refers to the second switch. List order matters for these paired fields.
 
 ## 4. Add VLANs and SVIs to the service model
 

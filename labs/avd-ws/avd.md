@@ -365,12 +365,9 @@ ntp_settings:
 
 # DNS settings
 dns_settings:
-  domain: atd.lab
+  domain: ac.labs
   servers:
     - ip_address: 192.168.0.1
-
-# Point to Point Links MTU Override for Lab
-p2p_uplinks_mtu: 1500
 
 # eAPI must be explicitly enabled in AVD 6.0.0
 management_eapi:

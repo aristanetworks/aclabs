@@ -55,7 +55,7 @@ Read the result and message for each test:
 | `error` | The test could not complete; inspect connectivity, authentication, command support, and the error message. |
 | `skipped` | The check did not run, for example a physical fan check on cEOS. |
 
-`VerifyUptime` requires 600 seconds. On a fresh lab, wait for that threshold or intentionally change the requirement and explain why. For `VerifyTerminAttrVersion`, inspect the detected version in the result and decide which version this workshop should allow. Update the `versions` list to the actual accepted version, then rerun. The upstream catalog's `v1.32.0` is a teaching example, not the version required by this cEOS image.
+`VerifyUptime` requires 600 seconds. On a fresh lab, wait for that threshold or intentionally change the requirement. For `VerifyTerminAttrVersion`, inspect the detected version in the result and decide which version this workshop should allow. Update the `versions` list to the actual accepted version, then rerun. The upstream catalog's `v1.32.0` is a teaching example, not the version required by this cEOS image.
 
 Explore output options:
 

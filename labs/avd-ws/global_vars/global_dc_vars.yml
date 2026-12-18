@@ -37,7 +37,7 @@ ntp_settings:
 
 # DNS settings
 dns_settings:
-  domain: atd.lab
+  domain: ac.labs
   servers:
     - ip_address: 192.168.0.1
 

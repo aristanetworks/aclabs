@@ -189,8 +189,8 @@ Now lets jump into one of the nodes, `s1-leaf1`, and check that our new VLAN SVI
                                                                                     Address
     Interface         IP Address            Status       Protocol            MTU    Owner
     ----------------- --------------------- ------------ -------------- ----------- -------
-    Ethernet2         172.16.1.1/31         up           up                 1500
-    Ethernet3         172.16.1.3/31         up           up                 1500
+    Ethernet2         172.16.1.1/31         up           up                 9214
+    Ethernet3         172.16.1.3/31         up           up                 9214
     Loopback0         10.250.1.3/32         up           up                65535
     Loopback1         10.255.1.3/32         up           up                65535
     Management1       192.168.0.12/24       up           up                 1500
@@ -199,9 +199,9 @@ Now lets jump into one of the nodes, `s1-leaf1`, and check that our new VLAN SVI
     Vlan30            10.30.30.1/24         up           up                 1500
     Vlan40            10.40.40.1/24         up           up                 1500
     Vlan1199          unassigned            up           up                 9164
-    Vlan3009          10.252.1.0/31         up           up                 1500
-    Vlan4093          10.252.1.0/31         up           up                 1500
-    Vlan4094          10.251.1.0/31         up           up                 1500
+    Vlan3009          10.252.1.0/31         up           up                 9214
+    Vlan4093          10.252.1.0/31         up           up                 9214
+    Vlan4094          10.251.1.0/31         up           up                 9214
     ```
 
 2. Lets check the `VXLAN 1` interface and see what changes were made there.
