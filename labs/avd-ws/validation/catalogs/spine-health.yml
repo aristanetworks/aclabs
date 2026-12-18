@@ -1,0 +1,11 @@
+---
+anta.tests.system:
+  - VerifyCPUUtilization:
+      filters:
+        tags: [spine]
+  - VerifyMemoryUtilization:
+      filters:
+        tags: [spine]
+  - VerifyFileSystemUtilization:
+      filters:
+        tags: [spine]

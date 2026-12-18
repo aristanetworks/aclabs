@@ -1,0 +1,11 @@
+---
+port_profiles:
+  - profile: PP-VLAN10
+    mode: access
+    vlans: '10'
+    spanning_tree_portfast: edge
+  - profile: PP-VLAN20
+    mode: access
+    vlans: '20'
+    spanning_tree_portfast: edge
+servers: []

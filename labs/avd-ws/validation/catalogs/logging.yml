@@ -1,0 +1,8 @@
+---
+anta.tests.logging:
+  - VerifyLoggingHosts:
+      hosts: [10.100.100.100]
+      vrf: MGMT
+  - VerifyLoggingSourceIntf:
+      interface: Management1
+      vrf: MGMT

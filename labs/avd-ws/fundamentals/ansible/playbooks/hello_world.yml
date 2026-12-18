@@ -1,0 +1,14 @@
+---
+
+- name: A simple playbook
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    student: Mr.T
+
+  tasks:
+
+    - name: Say Hello
+      debug:
+        msg: "Hello {{ student | default('you!') }}"

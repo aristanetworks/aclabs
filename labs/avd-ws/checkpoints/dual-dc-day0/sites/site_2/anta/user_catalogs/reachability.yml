@@ -1,0 +1,17 @@
+anta.tests.connectivity:
+  - VerifyReachability:
+      filters:
+        tags: [s2-leaf1]
+      hosts:
+        - destination: 10.10.10.200
+          source: Vlan10
+          vrf: OVERLAY
+          repeat: 5
+  - VerifyReachability:
+      filters:
+        tags: [s2-leaf3]
+      hosts:
+        - destination: 10.20.20.200
+          source: Vlan20
+          vrf: OVERLAY
+          repeat: 5
