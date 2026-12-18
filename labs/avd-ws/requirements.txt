@@ -1,3 +1,3 @@
-# ANTA release validated with this workshop's AVD 6.4.0 environment.
+# ANTA release validated with this workshop's AVD 6.5.0 environment.
 # The CLI extra supplies Click for the standalone validation exercises.
 anta[cli]==1.10.0
